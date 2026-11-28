@@ -4,15 +4,15 @@ export const current = VersionInfo.of({
   version: '0.14.6:8',
   releaseNotes: {
     en_US:
-      'Clearnet VPN now preserves symmetric replies for inbound non-peer TCP connections arriving on eth0, adds IPv6 port-redirect parity when Eclair listens on a port other than 9735, and explicitly drops forwarded packets arriving from the VPN tunnel.',
+      'With Clearnet VPN on and Eclair listening on a port other than 9735, peers can reach it over IPv6 through the tunnel.',
     es_ES:
-      'La VPN de clearnet ahora conserva respuestas simétricas para conexiones TCP entrantes que no son de pares en eth0, añade paridad de redirección de puertos en IPv6 cuando Eclair escucha en un puerto distinto de 9735 y descarta explícitamente los paquetes reenviados procedentes del túnel VPN.',
+      'Con la VPN de clearnet activada y Eclair escuchando en un puerto distinto de 9735, los pares pueden conectarse a través del túnel mediante IPv6.',
     de_DE:
-      'Das Clearnet-VPN leitet Antworten auf eingehende Nicht-Peer-TCP-Verbindungen über eth0 jetzt symmetrisch zurück, ergänzt die IPv6-Portweiterleitung wenn Eclair auf einem anderen Port als 9735 lauscht und verwirft weitergeleitete Pakete aus dem VPN-Tunnel explizit.',
+      'Bei aktiviertem Clearnet-VPN und einem anderen Eclair-Port als 9735 können Peers Eclair über IPv6 durch den Tunnel erreichen.',
     pl_PL:
-      'Clearnet VPN zachowuje teraz symetryczne odpowiedzi dla przychodzących połączeń TCP innych niż peer na eth0, dodaje obsługę przekierowania portów IPv6, gdy Eclair nasłuchuje na porcie innym niż 9735, oraz jawnie odrzuca przekazywane pakiety z tunelu VPN.',
+      'Gdy Clearnet VPN jest włączony, a Eclair nasłuchuje na porcie innym niż 9735, węzły równorzędne mogą łączyć się z nim przez tunel za pośrednictwem IPv6.',
     fr_FR:
-      'Le VPN clearnet conserve désormais des réponses symétriques pour les connexions TCP entrantes hors pair arrivant sur eth0, ajoute la parité de redirection de port IPv6 lorsque Eclair écoute sur un port autre que 9735 et rejette explicitement les paquets transférés provenant du tunnel VPN.',
+      'Lorsque le VPN clearnet est activé et qu’Eclair écoute sur un port autre que 9735, les pairs peuvent le joindre en IPv6 à travers le tunnel.',
   },
   migrations: {
     up: async ({ effects }) => {},
