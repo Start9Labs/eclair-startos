@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.14.6:7',
+  version: '0.14.6:8',
   releaseNotes: {
     en_US:
-      'Pay Invoice reports a payment that is still in flight as pending, with its payment hash, instead of as failed. Running it again checks recorded outcomes before sending another attempt.',
+      'With Clearnet VPN on and Eclair listening on a port other than 9735, peers can reach it over IPv6 through the tunnel.',
     es_ES:
-      'Pagar factura informa como pendiente, con su hash de pago, un pago que sigue en curso, en lugar de como fallido. Volver a ejecutarla comprueba los resultados registrados antes de enviar otro intento.',
+      'Con la VPN de clearnet activada y Eclair escuchando en un puerto distinto de 9735, los pares pueden conectarse a través del túnel mediante IPv6.',
     de_DE:
-      'Rechnung bezahlen meldet eine noch laufende Zahlung als ausstehend, mit ihrem Zahlungs-Hash, statt als fehlgeschlagen. Ein erneuter Aufruf prüft die gespeicherten Ergebnisse, bevor ein weiterer Zahlungsversuch gesendet wird.',
+      'Bei aktiviertem Clearnet-VPN und einem anderen Eclair-Port als 9735 können Peers Eclair über IPv6 durch den Tunnel erreichen.',
     pl_PL:
-      'Zapłać fakturę zgłasza płatność, która wciąż jest w toku, jako oczekującą, z jej hashem płatności, zamiast jako nieudaną. Ponowne uruchomienie sprawdza zapisane wyniki przed wysłaniem kolejnej próby płatności.',
+      'Gdy Clearnet VPN jest włączony, a Eclair nasłuchuje na porcie innym niż 9735, węzły równorzędne mogą łączyć się z nim przez tunel za pośrednictwem IPv6.',
     fr_FR:
-      'Payer une facture signale un paiement encore en cours comme en attente, avec son hachage de paiement, au lieu de l’indiquer comme échoué. La relancer vérifie les résultats enregistrés avant d’envoyer une nouvelle tentative.',
+      'Lorsque le VPN clearnet est activé et qu’Eclair écoute sur un port autre que 9735, les pairs peuvent le joindre en IPv6 à travers le tunnel.',
   },
   migrations: {
     up: async ({ effects }) => {},
