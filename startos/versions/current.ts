@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.14.6:8',
+  version: '0.14.7:0',
   releaseNotes: {
     en_US:
-      'With Clearnet VPN on and Eclair listening on a port other than 9735, peers can reach it over IPv6 through the tunnel.',
+      'Updated Eclair to 0.14.7, a security hardening release that fixes issues a malicious peer could exploit, along with bug fixes for splicing, private channels and invoice creation. Channels carry over unchanged. Full notes: https://github.com/ACINQ/eclair/releases/tag/v0.14.7',
     es_ES:
-      'Con la VPN de clearnet activada y Eclair escuchando en un puerto distinto de 9735, los pares pueden conectarse a través del túnel mediante IPv6.',
+      'Eclair actualizado a 0.14.7, una versión de refuerzo de seguridad que corrige problemas que un par malicioso podría explotar, además de correcciones de errores en splicing, canales privados y creación de facturas. Los canales se conservan sin cambios. Notas completas: https://github.com/ACINQ/eclair/releases/tag/v0.14.7',
     de_DE:
-      'Bei aktiviertem Clearnet-VPN und einem anderen Eclair-Port als 9735 können Peers Eclair über IPv6 durch den Tunnel erreichen.',
+      'Eclair auf 0.14.7 aktualisiert, ein Sicherheits-Release, das von böswilligen Peers ausnutzbare Schwachstellen behebt, dazu Fehlerbehebungen bei Splicing, privaten Kanälen und der Rechnungserstellung. Kanäle bleiben unverändert erhalten. Vollständige Hinweise: https://github.com/ACINQ/eclair/releases/tag/v0.14.7',
     pl_PL:
-      'Gdy Clearnet VPN jest włączony, a Eclair nasłuchuje na porcie innym niż 9735, węzły równorzędne mogą łączyć się z nim przez tunel za pośrednictwem IPv6.',
+      'Zaktualizowano Eclair do wersji 0.14.7, wydania wzmacniającego bezpieczeństwo, które usuwa problemy możliwe do wykorzystania przez złośliwy węzeł, a także poprawia błędy w splicingu, kanałach prywatnych i tworzeniu faktur. Kanały pozostają bez zmian. Pełne informacje: https://github.com/ACINQ/eclair/releases/tag/v0.14.7',
     fr_FR:
-      'Lorsque le VPN clearnet est activé et qu’Eclair écoute sur un port autre que 9735, les pairs peuvent le joindre en IPv6 à travers le tunnel.',
+      'Eclair mis à jour vers 0.14.7, une version de renforcement de la sécurité qui corrige des failles exploitables par un pair malveillant, ainsi que des bugs liés au splicing, aux canaux privés et à la création de factures. Les canaux sont conservés tels quels. Notes complètes : https://github.com/ACINQ/eclair/releases/tag/v0.14.7',
   },
   migrations: {
     up: async ({ effects }) => {},
