@@ -17,7 +17,7 @@ Your on-chain money lives in your Bitcoin service, not here. Eclair opens channe
 
 ## Getting set up
 
-1. Install Bitcoin and wait for it to finish syncing. This takes days on a fresh node.
+1. Install Bitcoin and wait for it to finish syncing. This takes days on a fresh node. If StartOS reports that the Bitcoin version is incompatible with Eclair, update Bitcoin.
 2. Bitcoin will show a task asking you to change three settings — ZeroMQ, the transaction index and pruning. Approve it. Eclair cannot run otherwise.
 3. Open Eclair and run the **Set API Password** task. The password appears once, so copy it somewhere safe before closing the dialog. Eclair will not start until you have done this.
 4. Start Eclair. It will sit at "starting" for a minute or two while it loads, and longer if Bitcoin is still catching up.
