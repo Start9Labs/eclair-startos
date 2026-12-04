@@ -9,7 +9,7 @@
 > upstream documentation is accurate and fully applicable — see the
 > Documentation section of `instructions.md` for links.
 
-[Eclair](https://github.com/ACINQ/eclair) is ACINQ's Scala implementation of the Lightning Network. It is a routing node with no wallet and no web interface of its own: it watches the chain through a Bitcoin Core node, funds its channels from a wallet in that node, and is driven entirely through a JSON API.
+[Eclair](https://github.com/ACINQ/eclair) is ACINQ's Scala implementation of the Lightning Network. It is a routing node with no wallet and no web interface of its own: it watches the chain through a Bitcoin node, funds its channels from a wallet in that node, and is driven entirely through a JSON API.
 
 ---
 
@@ -64,7 +64,7 @@ The `main` volume holds everything Eclair writes. Eclair restricts its own data 
 
 **Dependents should mount `public/api`, not `main`.** The `public` volume (not mounted into Eclair, not backed up) holds `api/password`, which `main` rewrites from `eclair.conf` on every start, so a new password from **Set API Password** reaches dependents using this export when they next start. Eclair does not restrict dependency mounts: any dependent mounting `main` still has access to the seeds and other private files.
 
-The seeds are the node's identity and are never regenerated. On-chain funds are **not** here — they live in a Bitcoin Core wallet (see [Dependencies](#dependencies)).
+The seeds are the node's identity and are never regenerated. On-chain funds are **not** here — they live in a Bitcoin wallet (see [Dependencies](#dependencies)).
 
 ## File Models
 
@@ -85,7 +85,7 @@ Three groups of keys behave differently, and the difference is what "why did my 
 
 ## Dependencies
 
-Eclair requires Bitcoin and cannot run without it. Bitcoin supplies the chain data Eclair watches, the fee estimates it uses, and the wallet its channels are funded from.
+Eclair requires Bitcoin and cannot run without it. Bitcoin supplies the chain data Eclair watches, the fee estimates it uses, and the wallet its channels are funded from. StartOS reports a Bitcoin version below the package's range as an unsatisfied dependency; Eclair separately checks Bitcoin's RPC version at startup and exits if it is too old.
 
 | Dependency | Required | Health checks awaited       | Mount                                 |
 | ---------- | -------- | --------------------------- | ------------------------------------- |
@@ -95,7 +95,7 @@ The mount exists so Eclair can read Bitcoin's RPC cookie, and it holds nothing e
 
 Bitcoin must be configured a particular way, and the package raises a task on Bitcoin to do it — see [Tasks](#tasks). The transaction index is a hard requirement rather than a recommendation: Eclair fetches transactions by id with no block hash, including one at startup that is not in any wallet, so a node without the index fails to start. The index in turn requires an unpruned node.
 
-The package creates a Bitcoin Core wallet named `eclair` before starting the daemon, loading it if it exists and creating it with `load_on_startup` otherwise. A Bitcoin node with no wallet loaded is the default state, and Eclair refuses to start against one.
+The package loads the `eclair` wallet in Bitcoin before starting the daemon, creating it with `load_on_startup` if it does not exist. A Bitcoin node with no wallet loaded is the default state, and Eclair refuses to start against one.
 
 ## Network Access and Interfaces
 
