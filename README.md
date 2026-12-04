@@ -87,9 +87,11 @@ Three groups of keys behave differently, and the difference is what "why did my 
 
 Eclair requires Bitcoin and cannot run without it. Bitcoin supplies the chain data Eclair watches, the fee estimates it uses, and the wallet its channels are funded from. StartOS reports a Bitcoin version below the package's range as an unsatisfied dependency; Eclair separately checks Bitcoin's RPC version at startup and exits if it is too old.
 
-| Dependency | Required | Health checks awaited       | Mount                                 |
+| Dependency | Required | Health checks required      | Mount                                 |
 | ---------- | -------- | --------------------------- | ------------------------------------- |
 | `bitcoind` | Yes      | `bitcoind`, `sync-progress` | `public` at `/mnt/bitcoin`, read-only |
+
+StartOS reports the dependency unsatisfied while either health check fails, but does not hold Eclair's start for them. The package's `bitcoind-synced` oneshot does: it polls Bitcoin's RPC every 30 seconds and starts the daemon only once Bitcoin passes the sync checks Eclair asserts at startup, which would otherwise make Eclair exit.
 
 The mount exists so Eclair can read Bitcoin's RPC cookie, and it holds nothing else of Bitcoin's; the package uses cookie authentication rather than an RPC user and password. Eclair reads the cookie once at startup, so the package restarts Eclair when Bitcoin writes a new one. An absent cookie is treated as Bitcoin being down rather than as the cookie being removed, which keeps Eclair from being restarted while its backend is already gone.
 
