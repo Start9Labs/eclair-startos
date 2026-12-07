@@ -202,7 +202,7 @@ Either way the check stops being declared once every clearnet address is announc
 
 The strategy is a whole-volume copy of `main`. StartOS stops the service before copying, so the channel database is captured in a consistent state; unlike a running node, there is no need to fall back to the snapshot Eclair maintains for hot backups.
 
-Excluded: `network.sqlite` and its write-ahead files, which hold the gossip graph Eclair re-downloads from its peers, and the log files (`eclair.log`, `notifications.log` and their daily rollovers). An excluded file is also removed from a backup target that already holds it. Everything else is captured, including both seeds, the channel database and the audit history.
+Excluded: `network.sqlite` and its write-ahead files, which hold the gossip graph Eclair re-downloads from its peers, the log files (`eclair.log`, `notifications.log` and their daily rollovers), and any `*.unparseable-*` copy the SDK sets aside of a config file it could not parse. An excluded file is also removed from a backup target that already holds it. Everything else is captured, including both seeds, the channel database and the audit history.
 
 **Restoring an out-of-date channel database can lose channel funds.** Every payment or forward advances channel state, so a backup is stale as soon as the node runs after it. A stale node that broadcasts its own commitment — on a force close, including one triggered by an HTLC that expired while the backup sat on disk — publishes a revoked state, and the peer can claim the whole channel balance. Restore therefore raises a critical task (see [Tasks](#tasks)) that keeps Eclair stopped until the user confirms no other copy of the node is running and nothing ran it after the backup.
 
