@@ -1,3 +1,4 @@
+import { utils } from '@start9labs/start-sdk'
 import { socksHostId, socksPort } from 'tor-startos/startos/utils'
 import { eclairConf } from '../fileModels/eclair.conf'
 import { storeJson } from '../fileModels/store.json'
@@ -5,18 +6,18 @@ import { announceable, defaultPeerPort, peerPublicAddresses } from '../utils'
 import { sdk } from '../sdk'
 
 export const watchHosts = sdk.setupOnInit(async (effects) => {
-  // Tor SOCKS over the bridge. The 9050 fallback keeps this a constant
-  // `startos.internal:9050` across tor install/update/uninstall, so it never
-  // restarts eclair on tor churn; a dead proxy is connection-refused, which
-  // only ever costs an onion peer.
-  const socks = await sdk.host
-    .getBridgeAddress(effects, {
-      packageId: 'tor',
-      hostId: socksHostId,
-      internalPort: socksPort,
-      fallbackPort: socksPort,
-    })
-    .const()
+  // SOCKS binding changes at the same port must not restart Eclair.
+  const socks = sdk.host.getBridgeAddress(effects, {
+    packageId: 'tor',
+    hostId: socksHostId,
+    internalPort: socksPort,
+    fallbackPort: socksPort,
+  })
+  const bridgeSocksPort = await utils.Watchable.combine(
+    effects,
+    [socks],
+    ([address]) => Number(new URL(`tcp://${address}`).port),
+  ).const()
 
   // The port setInterfaces settled on. Eclair listens on it and announces it,
   // and only addresses reachable there can go in `server.public-ips`.
@@ -35,8 +36,8 @@ export const watchHosts = sdk.setupOnInit(async (effects) => {
     effects,
     {
       'socks5.enabled': true,
-      'socks5.host': socks?.split(':')[0],
-      'socks5.port': socks ? Number(socks.split(':')[1]) : undefined,
+      'socks5.host': await sdk.getOsIp(effects),
+      'socks5.port': bridgeSocksPort,
       'server.port': peerPort,
       'server.public-ips': [...new Set(publicIps)],
     },

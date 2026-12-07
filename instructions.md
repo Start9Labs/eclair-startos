@@ -21,7 +21,7 @@ Your on-chain money lives in your Bitcoin service, not here. Eclair opens channe
 2. Bitcoin will show a task asking you to change three settings — ZeroMQ, the transaction index and pruning. Approve it. Eclair cannot run otherwise.
 3. Open Eclair and run the **Set API Password** task. The password appears once, so copy it somewhere safe before closing the dialog. Eclair will not start until you have done this.
 4. Start Eclair. It will sit at "starting" for a minute or two while it loads, and longer if Bitcoin is still catching up.
-5. Add an address to the **Peer** interface — a Tor address is the simplest. Until you do, you can open channels with other people but nobody can open one with you, and Eclair will say so under **Node Reachability**.
+5. Install and start Tor for outbound peer connections. To let peers connect to you, add an address to the **Peer** interface — a Tor address is the simplest. Without a published address, you can still connect to peers, but they cannot initiate a connection to you. Eclair will say so under **Node Reachability**.
 6. Run **Node Info** to get your node's URI — the address another node needs in order to open a channel with you.
 
    The URI ends in a port number, and on most servers that is 9735, the Lightning standard. If you already run another Lightning service it will have taken 9735 first, and Eclair uses 19735 instead (or 29735 if that is taken too) — your URI will show that port. Nothing needs doing; give people the URI exactly as shown. If you forward a port on your router for Eclair, forward that one.
@@ -48,7 +48,7 @@ The same interface carries a WebSocket at `/ws` that pushes an event whenever yo
 
 ### Outbound traffic
 
-Publishing the **Peer** interface through StartTunnel controls incoming connections, not Eclair's outbound route. By default, this package sends outgoing peer connections through Tor's SOCKS proxy. If you configure Eclair to connect directly instead and use StartTunnel to keep your home IP private, send Eclair's outbound traffic through that tunnel too; otherwise those peers see your home IP. If you use the tunnel only for another reason, such as a port your router can't forward, there is nothing to change.
+Publishing the **Peer** interface through StartTunnel controls incoming connections, not Eclair's outbound route. By default, Eclair sends outgoing peer connections through Tor's SOCKS proxy. If Tor is down, those connections fail rather than falling back to direct connections. If you configure Eclair to connect directly instead and use StartTunnel to keep your home IP private, send Eclair's outbound traffic through that tunnel too; otherwise those peers see your home IP. If you use the tunnel only for another reason, such as a port your router can't forward, there is nothing to change.
 
 ### Actions
 
