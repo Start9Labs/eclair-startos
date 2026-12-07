@@ -170,6 +170,7 @@ export default {
     165: 'Fuera del intervalo de fechas admitido',
     166: 'Pago pendiente',
     167: 'El pago de ${amount} sats a ${destination} no tiene un resultado final confirmado y aún puede completarse. No pague una factura de reemplazo. Vuelva a ejecutar Pagar factura con la misma factura para ver su resultado final.',
+    168: 'He decodificado esta factura, con Decodificar factura o de otro modo, y he confirmado que su importe y su destino son correctos',
   },
   de_DE: {
     0: 'API',
@@ -340,6 +341,7 @@ export default {
     165: 'Außerhalb des unterstützten Datumsbereichs',
     166: 'Zahlung ausstehend',
     167: 'Für die Zahlung von ${amount} Sats an ${destination} liegt kein bestätigtes Endergebnis vor, und sie kann noch abgeschlossen werden. Bezahlen Sie keine Ersatzrechnung. Führen Sie „Rechnung bezahlen“ mit derselben Rechnung erneut aus, um das endgültige Ergebnis zu sehen.',
+    168: 'Ich habe diese Rechnung dekodiert, mit Rechnung dekodieren oder auf anderem Weg, und bestätigt, dass Betrag und Ziel korrekt sind',
   },
   pl_PL: {
     0: 'API',
@@ -510,6 +512,7 @@ export default {
     165: 'Poza obsługiwanym zakresem dat',
     166: 'Płatność w toku',
     167: 'Płatność ${amount} satów do ${destination} nie ma potwierdzonego wyniku końcowego i nadal może się zakończyć. Nie płać faktury zastępczej. Uruchom ponownie Zapłać fakturę z tą samą fakturą, aby zobaczyć jej ostateczny wynik.',
+    168: 'Zdekodowałem tę fakturę, za pomocą Dekoduj fakturę lub w inny sposób, i potwierdziłem, że jej kwota i miejsce docelowe są poprawne',
   },
   fr_FR: {
     0: 'API',
@@ -680,5 +683,6 @@ export default {
     165: 'Au-delà de la plage de dates prise en charge',
     166: 'Paiement en attente',
     167: 'Le paiement de ${amount} sats à ${destination} n’a pas de résultat final confirmé et peut encore aboutir. Ne payez pas de facture de remplacement. Relancez Payer une facture avec la même facture pour voir son résultat final.',
+    168: 'J’ai décodé cette facture, avec Décoder une facture ou autrement, et confirmé que son montant et sa destination sont corrects',
   },
 } satisfies Record<string, LangDict>

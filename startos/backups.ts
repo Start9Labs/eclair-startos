@@ -14,8 +14,8 @@ export const { createBackup, restoreInit } = sdk.setupBackups(
           'mainnet/network.sqlite',
           'mainnet/network.sqlite-shm',
           'mainnet/network.sqlite-wal',
-          'eclair.log',
-          'notifications.log',
+          'eclair*.log',
+          'notifications*.log',
         ],
       })
       .setPostRestore(async (effects) => {

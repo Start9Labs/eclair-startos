@@ -41,8 +41,9 @@ verified, tried, and decided belongs in the commit message and the PR body.
   so it belongs in `JAVA_OPTS` on the daemon. Putting it in `eclair.conf` silently loses the logs.
 - **Keep `-XX:-UseBASE64Intrinsics` in the daemon's `JAVA_OPTS` until the `Dockerfile` pins a JDK
   that fixes CVE-2026-114938** — a rebuild of the floating Temurin tag does not show which JDK it got.
-- **Do not add consent or fee-limit fields to Pay Invoice** — StartOS lets task callers pre-set
-  every form field. Keep persistent fee configuration in Payment Settings.
+- **Pay Invoice's only consent field is its `Value.acknowledgement`; add no fee-limit fields** —
+  StartOS lets task callers pre-set every other form field. Keep persistent fee configuration in
+  Payment Settings.
 - **Keep the invoice's own description out of Pay Invoice's form hint; Decode Invoice and the payment
   result show it** — the payee writes it, so beside the decoded amount and destination it can pass for
   payment details.

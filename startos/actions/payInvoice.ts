@@ -93,6 +93,11 @@ const inputSpec = async ({
         },
       }),
     }),
+    confirmed: Value.acknowledgement({
+      name: i18n(
+        'I decoded this invoice, with Decode Invoice or otherwise, and confirmed its amount and destination are correct',
+      ),
+    }),
   })
 }
 

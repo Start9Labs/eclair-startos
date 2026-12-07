@@ -6,9 +6,9 @@ import { sdk } from '../sdk'
 
 export const watchHosts = sdk.setupOnInit(async (effects) => {
   // Tor SOCKS over the bridge. The 9050 fallback keeps this a constant
-  // `<osIp>:9050` across tor install/update/uninstall, so it never restarts
-  // eclair on tor churn; a dead proxy is connection-refused, which only ever
-  // costs an onion peer.
+  // `startos.internal:9050` across tor install/update/uninstall, so it never
+  // restarts eclair on tor churn; a dead proxy is connection-refused, which
+  // only ever costs an onion peer.
   const socks = await sdk.host
     .getBridgeAddress(effects, {
       packageId: 'tor',
