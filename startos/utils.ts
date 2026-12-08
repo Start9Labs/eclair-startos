@@ -41,7 +41,7 @@ export const bitcoindWallet = 'eclair'
 export const apiPasswordFile = '/media/startos/volumes/public/api/password'
 
 export const mainMounts = sdk.Mounts.of().mountVolume({
-  volumeId: 'main',
+  volume: sdk.volumes.main,
   subpath: null,
   mountpoint: dataDir,
   readonly: false,
