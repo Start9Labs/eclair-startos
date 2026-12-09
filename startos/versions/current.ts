@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.14.8:0',
+  version: '0.14.8:1',
   releaseNotes: {
     en_US:
-      'Updated Eclair to 0.14.8, a security hardening release that fixes issues a malicious peer could exploit, along with fixes for a crash after restarting with pending payments and for failure reporting on long payment routes. Eclair now requires Bitcoin 32.1 or later: update Bitcoin before updating Eclair. Channels carry over unchanged. Full notes: https://github.com/ACINQ/eclair/releases/tag/v0.14.8',
+      'Pay Invoice now asks you to confirm that you decoded the invoice and checked its amount and destination before it pays. Backups no longer include Eclair’s older daily log files.',
     es_ES:
-      'Eclair actualizado a 0.14.8, una versión de refuerzo de seguridad que corrige problemas que un par malicioso podría explotar, además de correcciones para un fallo tras reiniciar con pagos pendientes y para el informe de errores en rutas de pago largas. Eclair ahora requiere Bitcoin 32.1 o posterior: actualice Bitcoin antes de actualizar Eclair. Los canales se conservan sin cambios. Notas completas: https://github.com/ACINQ/eclair/releases/tag/v0.14.8',
+      'Pagar factura ahora le pide confirmar que ha decodificado la factura y comprobado su importe y su destino antes de pagar. Las copias de seguridad ya no incluyen los registros diarios antiguos de Eclair.',
     de_DE:
-      'Eclair auf 0.14.8 aktualisiert, ein Sicherheits-Release, das von böswilligen Peers ausnutzbare Schwachstellen behebt, dazu Korrekturen für einen Absturz nach einem Neustart mit ausstehenden Zahlungen und für die Fehlermeldung bei langen Zahlungsrouten. Eclair benötigt jetzt Bitcoin 32.1 oder neuer: Aktualisieren Sie Bitcoin vor dem Eclair-Update. Kanäle bleiben unverändert erhalten. Vollständige Hinweise: https://github.com/ACINQ/eclair/releases/tag/v0.14.8',
+      'Rechnung bezahlen verlangt jetzt vor dem Bezahlen die Bestätigung, dass Sie die Rechnung dekodiert und Betrag und Ziel geprüft haben. Backups enthalten die älteren täglichen Logdateien von Eclair nicht mehr.',
     pl_PL:
-      'Zaktualizowano Eclair do wersji 0.14.8, wydania wzmacniającego bezpieczeństwo, które usuwa problemy możliwe do wykorzystania przez złośliwy węzeł, a także naprawia awarię po ponownym uruchomieniu z oczekującymi płatnościami oraz raportowanie błędów na długich trasach płatności. Eclair wymaga teraz Bitcoin w wersji 32.1 lub nowszej: zaktualizuj Bitcoin przed aktualizacją Eclair. Kanały pozostają bez zmian. Pełne informacje: https://github.com/ACINQ/eclair/releases/tag/v0.14.8',
+      'Zapłać fakturę prosi teraz przed zapłatą o potwierdzenie, że faktura została zdekodowana, a jej kwota i miejsce docelowe sprawdzone. Kopie zapasowe nie zawierają już starszych dziennych plików logów Eclair.',
     fr_FR:
-      'Eclair mis à jour vers 0.14.8, une version de renforcement de la sécurité qui corrige des failles exploitables par un pair malveillant, ainsi qu’un plantage après un redémarrage avec des paiements en attente et le signalement des erreurs sur les longues routes de paiement. Eclair nécessite désormais Bitcoin 32.1 ou plus récent : mettez Bitcoin à jour avant Eclair. Les canaux sont conservés tels quels. Notes complètes : https://github.com/ACINQ/eclair/releases/tag/v0.14.8',
+      'Payer une facture vous demande désormais de confirmer que vous avez décodé la facture et vérifié son montant et sa destination avant de payer. Les sauvegardes n’incluent plus les anciens fichiers journaux quotidiens d’Eclair.',
   },
   migrations: {
     up: async ({ effects }) => {},

@@ -191,9 +191,10 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       ready: {
         display: i18n('Eclair'),
-        fn: async () => {
+        fn: async (signal) => {
           const res = await fetch(`http://127.0.0.1:${apiPort}/getinfo`, {
             method: 'POST',
+            signal,
             headers: {
               Authorization: `Basic ${Buffer.from(
                 `:${conf['api.password']}`,
@@ -228,7 +229,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
                 starting: 5_000,
                 failure: 30_000,
               }),
-              fn: async () => {
+              fn: async (signal) => {
                 const currentConfig = JSON.stringify(
                   (await storeJson
                     .read((s) => ({
@@ -262,7 +263,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
                 try {
                   res = await eclairSub.exec(
                     ['wg', 'show', vpnIface, 'latest-handshakes'],
-                    { timeout: 10_000 },
+                    { timeout: 10_000, abort: signal },
                   )
                 } catch {
                   return noHandshake()

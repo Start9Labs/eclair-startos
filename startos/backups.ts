@@ -7,15 +7,16 @@ export const { createBackup, restoreInit } = sdk.setupBackups(
     sdk.Backups.ofVolumes('main')
       .setOptions({
         exclude: [
-          // The gossip graph, which Eclair re-downloads from its peers, and the
-          // logs. Everything else — the seeds, the channel database and the
+          // The gossip graph, which Eclair re-downloads from its peers, the logs,
+          // and the copies the SDK sets aside of config files it couldn't parse. Everything else — the seeds, the channel database and the
           // audit history — is what a restore needs, and StartOS stops the
           // service before copying it.
           'mainnet/network.sqlite',
           'mainnet/network.sqlite-shm',
           'mainnet/network.sqlite-wal',
-          'eclair.log',
-          'notifications.log',
+          'eclair*.log',
+          'notifications*.log',
+          '*.unparseable-*',
         ],
       })
       .setPostRestore(async (effects) => {

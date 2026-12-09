@@ -71,6 +71,7 @@ const bindPeerPort = async (effects: T.Effects) => {
   const bind = (port: number) =>
     multi.bindPort(port, {
       protocol: null,
+      transport: 'tcp',
       addSsl: null,
       preferredExternalPort: port,
       secure: { ssl: false },
