@@ -7,6 +7,7 @@ import {
   zmqPortBlock as btcZmqPortBlock,
   zmqPortTransaction as btcZmqPortTransaction,
 } from 'bitcoin-core-startos/startos/utils'
+import { access } from 'node:fs/promises'
 import { sdk } from './sdk'
 
 export const apiPort = 8080
@@ -39,6 +40,68 @@ export const bitcoindWallet = 'eclair'
 
 /** Host path of the API password dependents mount as `public/api`. */
 export const apiPasswordFile = '/media/startos/volumes/public/api/password'
+
+export const dbCopyMountpoint = '/mnt/db-copy'
+export const dbCopyName = 'eclair.sqlite.bak'
+export const dbCopySource = `/src/mainnet/${dbCopyName}`
+export const restorePending = 'mainnet/before-restore-pending'
+
+/** Whether a Restore Channel Database run is unfinished; a lookup error is not an answer. */
+export const restoreIsPending = () =>
+  access(sdk.volumes.main.subpath(restorePending)).then(
+    () => true,
+    (e: NodeJS.ErrnoException) => {
+      if (e.code === 'ENOENT') return false
+      throw e
+    },
+  )
+
+// A copy on the server's own data drive does not survive losing that drive.
+export const dbCopyCapable = (volume: T.GrantedSharedVolume) =>
+  !volume.readonly && volume.kind !== 'local'
+
+export const dbCopyState = '/tmp/db-copy-state'
+export const dbCopyStatus = {
+  checking: 'checking',
+  up: 'up',
+  down: 'down',
+} as const
+
+const observeCopy = `state=${dbCopyState}
+observe() {
+  printf '%s %s %s\\n' "$1" "$(date +%s)" "\${2:-}" >"$state.tmp" && mv -fT -- "$state.tmp" "$state"
+}
+`
+
+export const dbCopyCheckingScript = `${observeCopy}observe ${dbCopyStatus.checking}`
+export const dbCopyUnavailableScript = `${observeCopy}observe ${dbCopyStatus.down}; sleep 60; exit 1`
+
+// The record describes the mounted source, not catalog edits awaiting restart.
+export const dbCopyScript = `set -u
+${observeCopy}src=${dbCopySource}
+dir=${dbCopyMountpoint}/$NODE_ID
+dst=$dir/${dbCopyName}
+down() { observe ${dbCopyStatus.down}; exit 1; }
+timeout 30 mkdir -p -- "$dir" || down
+copied=
+while :; do
+  timeout 30 stat "$dir" >/dev/null 2>&1 || down
+  if [ -n "$copied" ]; then timeout 30 test -f "$dst" || down; fi
+  if [ -f "$src" ]; then
+    m=$(stat -c %y "$src") || down
+    if [ "$m" != "$copied" ]; then
+      timeout 30 rm -f -- "$dst.tmp" &&
+        timeout 600 cp -- "$src" "$dst.tmp" &&
+        timeout 120 sync -- "$dst.tmp" &&
+        timeout 30 mv -fT -- "$dst.tmp" "$dst" &&
+        timeout 120 sync -- "$dir" || down
+      copied=$m
+    fi
+  fi
+  observe ${dbCopyStatus.up} "$copied" || down
+  sleep 10
+done
+`
 
 export const mainMounts = sdk.Mounts.of().mountVolume({
   volume: sdk.volumes.main,

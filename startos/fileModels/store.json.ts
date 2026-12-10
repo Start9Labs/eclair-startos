@@ -20,6 +20,11 @@ const shape = z.looseObject({
    * this in place of the host on that first pass.
    */
   peerOnion: z.boolean().catch(false),
+  /** The shared volume holding a continuous copy of the channel database, and this node's folder on it. */
+  dbCopy: z
+    .looseObject({ volumeId: z.string(), nodeId: z.string() })
+    .nullable()
+    .catch(null),
   // Verbatim: the companion's task compares it byte for byte. `announceIp` is what `server.public-ips` takes.
   clearnetVpn: z
     .looseObject({

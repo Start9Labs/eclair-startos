@@ -1,5 +1,6 @@
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
+import { restoreIsPending } from '../utils'
 
 export const acknowledgeRestore = sdk.Action.withoutInput(
   'acknowledge-restore',
@@ -15,5 +16,14 @@ export const acknowledgeRestore = sdk.Action.withoutInput(
     group: null,
     visibility: 'hidden',
   }),
-  async ({ effects }) => null,
+  async ({ effects }) => {
+    if (await restoreIsPending()) {
+      throw new Error(
+        i18n(
+          'A Restore Channel Database run did not finish. Run it again before starting Eclair.',
+        ),
+      )
+    }
+    return null
+  },
 )
