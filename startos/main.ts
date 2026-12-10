@@ -17,6 +17,14 @@ import {
   bitcoindWallet,
   callBitcoind,
   dataDir,
+  dbCopyCapable,
+  dbCopyCheckingScript,
+  dbCopyMountpoint,
+  dbCopyScript,
+  dbCopySource,
+  dbCopyState,
+  dbCopyStatus,
+  dbCopyUnavailableScript,
   getBitcoindBundle,
   apiPasswordFile,
   mainMounts,
@@ -66,6 +74,20 @@ export const main = sdk.setupMain(async ({ effects }) => {
     (await storeJson.read((s) => s.maxHeapMib).const(effects)) ?? 1024
 
   const clearnetVpn = await storeJson.read((s) => s.clearnetVpn).const(effects)
+  const dbCopy = await storeJson.read((s) => s.dbCopy).const(effects)
+  const dbCopySub =
+    dbCopy &&
+    sdk.SubContainer.of(
+      effects,
+      { imageId: 'eclair' },
+      sdk.Mounts.of().mountVolume({
+        volume: sdk.volumes.main,
+        subpath: null,
+        mountpoint: '/src',
+        readonly: true,
+      }),
+      'db-copy-sub',
+    )
   const vpn = clearnetVpn && parseWireguardConfig(clearnetVpn.config)
   if (vpn && 'error' in vpn) {
     throw new Error(`invalid clearnet VPN configuration: ${vpn.error}`)
@@ -220,6 +242,133 @@ export const main = sdk.setupMain(async ({ effects }) => {
       },
       requires: ['bitcoind-synced', 'vpn'],
     })
+    .addDaemon('db-copy', () =>
+      dbCopy && dbCopySub
+        ? {
+            subcontainer: dbCopySub,
+            exec: {
+              fn: async (sub, signal) => {
+                await sub.execFail(['sh', '-c', dbCopyCheckingScript], {
+                  abort: signal,
+                })
+                // A revoked grant rejects; the health check names it.
+                const mounted = await sub
+                  .tryMountSharedVolume({
+                    id: dbCopy.volumeId,
+                    mountpoint: dbCopyMountpoint,
+                    readonly: false,
+                  })
+                  .catch(() => ({ kind: 'unavailable' as const }))
+                // Exiting makes StartOS restart the daemon, which retries the mount.
+                return mounted.kind === 'unavailable'
+                  ? { command: ['sh', '-c', dbCopyUnavailableScript] }
+                  : {
+                      command: ['sh', '-c', dbCopyScript],
+                      env: { NODE_ID: dbCopy.nodeId },
+                    }
+              },
+            },
+            ready: {
+              display: null,
+              fn: () => ({ result: 'success' as const, message: null }),
+            },
+            requires: [],
+          }
+        : null,
+    )
+    .addHealthCheck('db-copy-status', () =>
+      dbCopy && dbCopySub
+        ? {
+            ready: {
+              display: i18n('Channel Database Copy'),
+              gracePeriod: 0,
+              fn: async (signal) => {
+                const volume = (
+                  await sdk.getSharedVolumes(effects).once()
+                ).find((v) => v.id === dbCopy.volumeId)
+                if (!volume || !dbCopyCapable(volume)) {
+                  return {
+                    result: 'failure' as const,
+                    message: i18n(
+                      "The volume chosen in Channel Database Copy is no longer granted with read and write access, or is on the server's data drive. Choose another volume, or turn the copy off.",
+                    ),
+                  }
+                }
+                const read = (command: string[]) =>
+                  dbCopySub
+                    .exec(command, { timeout: 10_000, abort: signal })
+                    .then((r) => ({
+                      exitCode: r.exitCode,
+                      out: String(r.stdout).trim(),
+                    }))
+                const deadline = 15 * 60
+                const state = await read(['cat', dbCopyState])
+                const [status, seen, ...copiedParts] = state.out.split(' ')
+                const now = Date.now() / 1000
+                if (
+                  state.exitCode !== 0 ||
+                  !(now - Number(seen) <= deadline) ||
+                  volume.availability === 'unavailable' ||
+                  (status !== dbCopyStatus.checking &&
+                    status !== dbCopyStatus.up)
+                ) {
+                  return {
+                    result: 'failure' as const,
+                    message: i18n(
+                      'The copy on ${volume} cannot be reached. Check that its drive or network share is available.',
+                      { volume: volume.name },
+                    ),
+                  }
+                }
+                const copying = {
+                  result: 'loading' as const,
+                  message: i18n('Copying the latest snapshot to ${volume}', {
+                    volume: volume.name,
+                  }),
+                }
+                if (status === dbCopyStatus.checking) return copying
+                const src = await read(['stat', '-c', '%Y|%y', dbCopySource])
+                if (src.exitCode !== 0) {
+                  const exists = await read(['test', '-e', dbCopySource])
+                  if (exists.exitCode === 1) {
+                    return {
+                      result: 'success' as const,
+                      message: i18n(
+                        'Waiting for the first channel database snapshot. Eclair writes one after a channel changes.',
+                      ),
+                    }
+                  }
+                  throw new Error(`cannot read ${dbCopySource}`)
+                }
+                const [epoch, mtime] = src.out.split('|')
+                if (copiedParts.join(' ') !== mtime) {
+                  return now - Number(epoch) > deadline
+                    ? {
+                        result: 'failure' as const,
+                        message: i18n(
+                          "The copy on ${volume} is behind Eclair's latest channel database snapshot. Check that its drive or network share is available and has free space.",
+                          { volume: volume.name },
+                        ),
+                      }
+                    : copying
+                }
+                return {
+                  result: 'success' as const,
+                  message:
+                    volume.kind === 'network'
+                      ? i18n(
+                          'Up to date on the mounted network share. Restart Eclair after editing the share source.',
+                        )
+                      : i18n('Up to date on ${volume}', {
+                          volume: volume.name,
+                        }),
+                }
+              },
+            },
+            requires: [],
+          }
+        : null,
+    )
     .addHealthCheck('vpn-tunnel', () =>
       vpn
         ? {

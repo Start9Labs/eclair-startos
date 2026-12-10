@@ -62,6 +62,8 @@ Publishing the **Peer** interface through StartTunnel controls incoming connecti
 - **Routing Fees** — what you charge to forward other people's payments.
 - **On-Chain Fees** — how quickly you want channel openings and closings to confirm. **Maximum Funding Feerate** protects channel opens and splices from inaccurate fee estimates; raise it or use RBF when one stalls. If a channel close is stuck unconfirmed, raise **Maximum Closing Feerate**; Eclair restarts and re-bids the transaction at the higher rate.
 - **Channel Settings** — the smallest and largest channels you will accept, and what to do about coins left locked by a channel opening that was interrupted. If Eclair refuses to start and complains about locked coins, set that to **Unlock**.
+- **Channel Database Copy** — keeps a continuous copy of your channel database on another drive or a network share. Give Eclair read and write access to a shared volume in StartOS first, then choose it here. If the drive goes away, Eclair keeps running and the **Channel Database Copy** health check tells you the copy has stopped.
+- **Restore Channel Database** — with Eclair stopped, replaces its channel database with that copy. See Backups below.
 - **Performance** — how much memory Eclair may use. Raise it if Eclair stops with an out-of-memory error; a node with many channels needs more than the default.
 
 Eclair reads its settings only when it starts, so saving any of them restarts Eclair if it is running.
@@ -69,6 +71,12 @@ Eclair reads its settings only when it starts, so saving any of them restarts Ec
 ### Backups
 
 A backup of Eclair captures your node identity, your channels and your payment history. It does not capture your on-chain coins — those are in Bitcoin's wallet, so back up Bitcoin too. After restoring, Eclair rebuilds its map of the network from your peers, and payments will fail to route until it has.
+
+After setting up **Channel Database Copy**, take a StartOS backup of Eclair to save the node's identity and copy configuration. The shared volume itself is not part of the backup. A green copy check does not prove the copy includes the latest channel change.
+
+If you change the source of a network share, restart Eclair before relying on the edited share. Until then, the copy check can still be reporting on the old share.
+
+If the data drive fails and you know the shared copy holds the latest channel state, restore Eclair from a backup made while the copy was set up. Grant Eclair access to the volume holding the copy, then run **Restore Channel Database** while Eclair is stopped. If the swap is interrupted, run the action again and choose **Resume interrupted restore**. You do not need the shared volume to resume.
 
 **Never start Eclair from an out-of-date backup.** Every payment changes your channels, so a backup is out of date as soon as the node runs after it was taken. Starting from old channel state can lose the funds in those channels. For backups made with 0.14.6:4 or later, the **Start Restored Node** task keeps Eclair stopped after restoring: run it only if no other copy of this node is running and nothing ran it after the backup was taken. Older backups restore their original package without this safeguard, even if you updated Eclair afterward. Never restore an old backup expecting the updated package to stop it.
 
