@@ -1,7 +1,7 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.14.9:0',
+  version: '0.14.9:1',
   releaseNotes: {
     en_US: `Updated Eclair to 0.14.9, a security release that hardens Eclair against malicious peers. Upstream strongly recommends updating; existing channels carry over unchanged.
 
@@ -17,6 +17,7 @@ export const current = VersionInfo.of({
 **Fixes**
 
 - Backups no longer include Eclair’s older daily log files
+- Restore Channel Database offers only volumes that are not on the server’s data drive
 
 [Full upstream release notes](https://github.com/ACINQ/eclair/releases/tag/v0.14.9)`,
     es_ES: `Eclair actualizado a 0.14.9, una versión de seguridad que refuerza Eclair frente a nodos maliciosos. Los desarrolladores recomiendan encarecidamente actualizar; los canales existentes se conservan sin cambios.
@@ -33,6 +34,7 @@ export const current = VersionInfo.of({
 **Correcciones**
 
 - Las copias de seguridad ya no incluyen los registros diarios antiguos de Eclair
+- Restaurar base de datos de canales solo ofrece volúmenes que no están en la unidad de datos del servidor
 
 [Notas completas de la versión](https://github.com/ACINQ/eclair/releases/tag/v0.14.9)`,
     de_DE: `Eclair auf 0.14.9 aktualisiert, ein Sicherheitsrelease, das Eclair gegen bösartige Knoten absichert. Die Entwickler empfehlen das Update ausdrücklich; bestehende Kanäle bleiben unverändert erhalten.
@@ -49,6 +51,7 @@ export const current = VersionInfo.of({
 **Fehlerbehebungen**
 
 - Backups enthalten die älteren täglichen Logdateien von Eclair nicht mehr
+- Kanaldatenbank wiederherstellen bietet nur Volumes an, die nicht auf dem Datenlaufwerk des Servers liegen
 
 [Vollständige Versionshinweise](https://github.com/ACINQ/eclair/releases/tag/v0.14.9)`,
     pl_PL: `Zaktualizowano Eclair do wersji 0.14.9 — wydania bezpieczeństwa, które zabezpiecza Eclair przed złośliwymi węzłami. Twórcy zdecydowanie zalecają aktualizację; istniejące kanały pozostają bez zmian.
@@ -65,6 +68,7 @@ export const current = VersionInfo.of({
 **Poprawki**
 
 - Kopie zapasowe nie zawierają już starszych dziennych plików logów Eclair
+- Przywróć bazę danych kanałów oferuje tylko woluminy, które nie znajdują się na dysku danych serwera
 
 [Pełne informacje o wydaniu](https://github.com/ACINQ/eclair/releases/tag/v0.14.9)`,
     fr_FR: `Eclair mis à jour vers 0.14.9, une version de sécurité qui renforce Eclair face aux nœuds malveillants. Les développeurs recommandent vivement la mise à jour ; les canaux existants sont conservés tels quels.
@@ -81,6 +85,7 @@ export const current = VersionInfo.of({
 **Corrections**
 
 - Les sauvegardes n’incluent plus les anciens fichiers journaux quotidiens d’Eclair
+- Restaurer la base de données des canaux ne propose que les volumes qui ne sont pas sur le disque de données du serveur
 
 [Notes de version complètes](https://github.com/ACINQ/eclair/releases/tag/v0.14.9)`,
   },

@@ -6,6 +6,7 @@ import { sdk } from '../sdk'
 import {
   dbCopyMountpoint,
   dbCopyName,
+  getRestoreVolumes,
   mainMounts,
   restoreIsPending,
   restorePending,
@@ -68,11 +69,11 @@ export const restoreChannelDatabase = sdk.Action.withInput(
           default: resume,
         }
       }
-      const volumes = await sdk.getSharedVolumes(effects).once()
+      const volumes = await getRestoreVolumes(effects)
       return {
         name: i18n('Shared volume'),
         description: i18n(
-          'The shared volume holding the copy. It appears here once you grant Eclair access to it.',
+          "The shared volume holding the copy. It appears here once you grant Eclair access to it. Volumes on the server's data drive, including volumes restored from a backup, are not offered.",
         ),
         values: Object.fromEntries(volumes.map((v) => [v.id, v.name])),
         default: volumes[0]?.id ?? '',
@@ -84,10 +85,10 @@ export const restoreChannelDatabase = sdk.Action.withInput(
   async ({ effects }) => {
     if (await restoreIsPending()) return { volume: resume }
     const volumeId = await storeJson.read((s) => s.dbCopy?.volumeId).once()
-    const granted = (await sdk.getSharedVolumes(effects).once()).some(
+    const volume = (await getRestoreVolumes(effects)).find(
       (v) => v.id === volumeId,
     )
-    return granted ? { volume: volumeId! } : null
+    return volume ? { volume: volume.id } : null
   },
 
   // execution
@@ -141,11 +142,23 @@ export const restoreChannelDatabase = sdk.Action.withInput(
       )
     }
 
+    // Form validation does not check current grants.
+    const volume = (await getRestoreVolumes(effects)).find(
+      (v) => v.id === input.volume,
+    )
+    if (!volume) {
+      throw new Error(
+        i18n(
+          "That volume is not granted to Eclair, or is on the server's data drive. Grant Eclair access to the volume holding the copy, then choose it here.",
+        ),
+      )
+    }
+
     await sdk.SubContainer.withTemp(
       effects,
       { imageId: 'eclair' },
       mainMounts.mountSharedVolume({
-        id: input.volume,
+        id: volume.id,
         mountpoint: dbCopyMountpoint,
         readonly: true,
       }),
