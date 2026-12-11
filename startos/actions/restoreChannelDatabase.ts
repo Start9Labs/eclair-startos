@@ -7,6 +7,7 @@ import {
   dbCopyMountpoint,
   dbCopyName,
   mainMounts,
+  offDataDrive,
   restoreIsPending,
   restorePending,
 } from '../utils'
@@ -68,11 +69,13 @@ export const restoreChannelDatabase = sdk.Action.withInput(
           default: resume,
         }
       }
-      const volumes = await sdk.getSharedVolumes(effects).once()
+      const volumes = (await sdk.getSharedVolumes(effects).once()).filter(
+        offDataDrive,
+      )
       return {
         name: i18n('Shared volume'),
         description: i18n(
-          'The shared volume holding the copy. It appears here once you grant Eclair access to it.',
+          "The shared volume holding the copy. It appears here once you grant Eclair access to it. Volumes on the server's data drive, including volumes restored from a backup, are not offered.",
         ),
         values: Object.fromEntries(volumes.map((v) => [v.id, v.name])),
         default: volumes[0]?.id ?? '',
@@ -85,7 +88,7 @@ export const restoreChannelDatabase = sdk.Action.withInput(
     if (await restoreIsPending()) return { volume: resume }
     const volumeId = await storeJson.read((s) => s.dbCopy?.volumeId).once()
     const granted = (await sdk.getSharedVolumes(effects).once()).some(
-      (v) => v.id === volumeId,
+      (v) => v.id === volumeId && offDataDrive(v),
     )
     return granted ? { volume: volumeId! } : null
   },

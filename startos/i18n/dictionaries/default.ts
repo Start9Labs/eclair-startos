@@ -182,7 +182,7 @@ const dict = {
   'Restore Channel Database': 175,
   "Replace Eclair's channel database with the copy kept by Channel Database Copy, for example after restoring Eclair from a StartOS backup onto a new data drive. The database it replaces is kept in a before-restore folder beside it.": 176,
   'Restore only if the copy is the latest state of your channels and no other copy of this node is running. Eclair broadcasting an out-of-date channel state lets the peer claim the whole channel balance.': 177,
-  'The shared volume holding the copy. It appears here once you grant Eclair access to it.': 178,
+  "The shared volume holding the copy. It appears here once you grant Eclair access to it. Volumes on the server's data drive, including volumes restored from a backup, are not offered.": 178,
   'This node has no record of a Channel Database Copy. Restore Eclair from the StartOS backup taken while the copy was set up, then try again.': 179,
   'Could not restore ${path} from that volume: ${error}': 180,
   'This channel database came from a copy. If this node ran anywhere after the copy was made, its channel state is out of date and starting Eclair can lose the funds in those channels.': 181,
