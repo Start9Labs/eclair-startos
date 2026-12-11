@@ -6,8 +6,8 @@ import { sdk } from '../sdk'
 import {
   dbCopyMountpoint,
   dbCopyName,
+  getRestoreVolumes,
   mainMounts,
-  offDataDrive,
   restoreIsPending,
   restorePending,
 } from '../utils'
@@ -69,9 +69,7 @@ export const restoreChannelDatabase = sdk.Action.withInput(
           default: resume,
         }
       }
-      const volumes = (await sdk.getSharedVolumes(effects).once()).filter(
-        offDataDrive,
-      )
+      const volumes = await getRestoreVolumes(effects)
       return {
         name: i18n('Shared volume'),
         description: i18n(
@@ -87,10 +85,10 @@ export const restoreChannelDatabase = sdk.Action.withInput(
   async ({ effects }) => {
     if (await restoreIsPending()) return { volume: resume }
     const volumeId = await storeJson.read((s) => s.dbCopy?.volumeId).once()
-    const granted = (await sdk.getSharedVolumes(effects).once()).some(
-      (v) => v.id === volumeId && offDataDrive(v),
+    const volume = (await getRestoreVolumes(effects)).find(
+      (v) => v.id === volumeId,
     )
-    return granted ? { volume: volumeId! } : null
+    return volume ? { volume: volume.id } : null
   },
 
   // execution
@@ -134,22 +132,24 @@ export const restoreChannelDatabase = sdk.Action.withInput(
     if (input.volume === resume) {
       throw new Error(i18n('There is no interrupted restore to resume.'))
     }
-    const volume = (await sdk.getSharedVolumes(effects).once()).find(
-      (v) => v.id === input.volume,
-    )
-    if (!volume || !offDataDrive(volume)) {
-      throw new Error(
-        i18n(
-          "That volume is not granted to Eclair, or is on the server's data drive. Grant Eclair access to the volume holding the copy, then choose it here.",
-        ),
-      )
-    }
 
     const nodeId = await storeJson.read((s) => s.dbCopy?.nodeId).once()
     if (!nodeId) {
       throw new Error(
         i18n(
           'This node has no record of a Channel Database Copy. Restore Eclair from the StartOS backup taken while the copy was set up, then try again.',
+        ),
+      )
+    }
+
+    // Form validation does not check current grants.
+    const volume = (await getRestoreVolumes(effects)).find(
+      (v) => v.id === input.volume,
+    )
+    if (!volume) {
+      throw new Error(
+        i18n(
+          "That volume is not granted to Eclair, or is on the server's data drive. Grant Eclair access to the volume holding the copy, then choose it here.",
         ),
       )
     }

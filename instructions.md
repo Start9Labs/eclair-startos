@@ -76,7 +76,7 @@ After setting up **Channel Database Copy**, take a StartOS backup of Eclair to s
 
 If you change the source of a network share, restart Eclair before relying on the edited share. Until then, the copy check can still be reporting on the old share.
 
-If the data drive fails and you know the shared copy holds the latest channel state, restore Eclair from a backup made while the copy was set up. Grant Eclair access to the volume holding the copy, then run **Restore Channel Database** while Eclair is stopped. If the swap is interrupted, run the action again and choose **Resume interrupted restore**. You do not need the shared volume to resume.
+If the data drive fails and you know the shared copy holds the latest channel state, restore Eclair from a backup made while the copy was set up. Grant Eclair access to the shared volume on the attached drive or network share that holds the copy. Read-only access is enough. Then run **Restore Channel Database** while Eclair is stopped. If the swap is interrupted, run the action again and choose **Resume interrupted restore**. You do not need the shared volume to resume.
 
 **Never start Eclair from an out-of-date backup.** Every payment changes your channels, so a backup is out of date as soon as the node runs after it was taken. Starting from old channel state can lose the funds in those channels. For backups made with 0.14.6:4 or later, the **Start Restored Node** task keeps Eclair stopped after restoring: run it only if no other copy of this node is running and nothing ran it after the backup was taken. Older backups restore their original package without this safeguard, even if you updated Eclair afterward. Never restore an old backup expecting the updated package to stop it.
 

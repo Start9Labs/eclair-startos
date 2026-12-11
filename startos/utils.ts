@@ -57,11 +57,13 @@ export const restoreIsPending = () =>
   )
 
 // A copy on the server's own data drive does not survive losing that drive.
-export const offDataDrive = (volume: T.GrantedSharedVolume) =>
-  volume.kind !== 'local'
+const offDataDrive = (volume: T.GrantedSharedVolume) => volume.kind !== 'local'
 
 export const dbCopyCapable = (volume: T.GrantedSharedVolume) =>
   !volume.readonly && offDataDrive(volume)
+
+export const getRestoreVolumes = async (effects: T.Effects) =>
+  (await sdk.getSharedVolumes(effects).once()).filter(offDataDrive)
 
 export const dbCopyState = '/tmp/db-copy-state'
 export const dbCopyStatus = {
