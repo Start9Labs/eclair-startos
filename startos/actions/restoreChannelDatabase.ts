@@ -134,6 +134,16 @@ export const restoreChannelDatabase = sdk.Action.withInput(
     if (input.volume === resume) {
       throw new Error(i18n('There is no interrupted restore to resume.'))
     }
+    const volume = (await sdk.getSharedVolumes(effects).once()).find(
+      (v) => v.id === input.volume,
+    )
+    if (!volume || !offDataDrive(volume)) {
+      throw new Error(
+        i18n(
+          "That volume is not granted to Eclair, or is on the server's data drive. Grant Eclair access to the volume holding the copy, then choose it here.",
+        ),
+      )
+    }
 
     const nodeId = await storeJson.read((s) => s.dbCopy?.nodeId).once()
     if (!nodeId) {
@@ -148,7 +158,7 @@ export const restoreChannelDatabase = sdk.Action.withInput(
       effects,
       { imageId: 'eclair' },
       mainMounts.mountSharedVolume({
-        id: input.volume,
+        id: volume.id,
         mountpoint: dbCopyMountpoint,
         readonly: true,
       }),

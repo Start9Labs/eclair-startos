@@ -196,6 +196,7 @@ const dict = {
   'Resume interrupted restore': 189,
   'There is no interrupted restore to resume.': 190,
   'Up to date on the mounted network share. Restart Eclair after editing the share source.': 191,
+  "That volume is not granted to Eclair, or is on the server's data drive. Grant Eclair access to the volume holding the copy, then choose it here.": 192,
 } as const
 
 /**

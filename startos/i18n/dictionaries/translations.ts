@@ -194,6 +194,7 @@ export default {
     189: 'Reanudar la restauración interrumpida',
     190: 'No hay ninguna restauración interrumpida que reanudar.',
     191: 'La copia del recurso compartido de red montado está al día. Reinicia Eclair después de cambiar el origen del recurso compartido.',
+    192: 'Ese volumen no está concedido a Eclair o está en la unidad de datos del servidor. Concede a Eclair acceso al volumen que contiene la copia y luego elígelo aquí.',
   },
   de_DE: {
     0: 'API',
@@ -388,6 +389,7 @@ export default {
     189: 'Unterbrochene Wiederherstellung fortsetzen',
     190: 'Es gibt keine unterbrochene Wiederherstellung zum Fortsetzen.',
     191: 'Die Kopie auf der eingebundenen Netzwerkfreigabe ist aktuell. Starten Sie Eclair nach einer Änderung der Freigabequelle neu.',
+    192: 'Dieses Volume ist Eclair nicht freigegeben oder liegt auf dem Datenlaufwerk des Servers. Geben Sie Eclair Zugriff auf das Volume mit der Kopie und wählen Sie es dann hier aus.',
   },
   pl_PL: {
     0: 'API',
@@ -582,6 +584,7 @@ export default {
     189: 'Wznów przerwane przywracanie',
     190: 'Nie ma przerwanego przywracania do wznowienia.',
     191: 'Kopia na zamontowanym udziale sieciowym jest aktualna. Uruchom ponownie Eclair po zmianie źródła udziału.',
+    192: 'Ten wolumin nie jest udostępniony Eclair lub znajduje się na dysku danych serwera. Udziel Eclair dostępu do woluminu z kopią, a następnie wybierz go tutaj.',
   },
   fr_FR: {
     0: 'API',
@@ -776,5 +779,6 @@ export default {
     189: 'Reprendre la restauration interrompue',
     190: 'Il n’y a aucune restauration interrompue à reprendre.',
     191: 'La copie sur le partage réseau monté est à jour. Redémarrez Eclair après avoir modifié la source du partage.',
+    192: 'Ce volume n’est pas accordé à Eclair ou se trouve sur le disque de données du serveur. Accordez à Eclair l’accès au volume contenant la copie, puis choisissez-le ici.',
   },
 } satisfies Record<string, LangDict>
